@@ -1,0 +1,111 @@
+{
+  "eos_id": "eos6a1h",
+  "slug": "cocograph-small",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "partial",
+  "caveat": "The networks were trained on about 80% of the stored molecules. The authors' scripts make the split with a fixed random seed, so it could be repeated. The set has no labels. Same weights and data as eos55vx.",
+  "licence_note": "MIT is the licence of the authors' repository. The sources keep their own terms: ChEMBL is CC BY-SA 3.0, and ZINC, PubChem and NIST give no open licence.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "superset",
+  "data_match": "exact",
+  "libraries": [
+    {
+      "name": "cocograph-training-1.67m",
+      "status": "stored",
+      "dataset_role": "generative-training",
+      "dataset": "CoCoGraph training set: molecules of 5 to 70 atoms from PubChem, ChEMBL, ZINC and NIST",
+      "file": "data/cocograph_training_1.67M.csv",
+      "n_rows": 1668694,
+      "label_type": "none",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 15,
+      "source": "https://media.githubusercontent.com/media/manurubo/CoCoGraph/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/Data/training_smiles.smiles",
+      "dataset_url": "https://github.com/manurubo/CoCoGraph/tree/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/Data",
+      "copied_from": "eos55vx",
+      "data_license": "MIT",
+      "data_license_source": "https://github.com/manurubo/CoCoGraph/blob/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/LICENSE",
+      "data_license_basis": "repo-license",
+      "reason": "The two networks of the generator were trained on this set.",
+      "evidence": "Stored file compared with the source: same molecules, same order. The shipped weights are identical to the authors' (December record); arXiv 2505.16365: about 1.67 million molecules.",
+      "confidence": "medium",
+      "note": "The training scripts read training_smiles.pickle, with 2,211,723 molecules, and keep those of 5 to 70 atoms. All 1,668,694 stored molecules are in it (checked 2026-12-24). The scripts shuffle with seed 1111, cut slices of 100,000 and train on 80% of each."
+    },
+    {
+      "name": "cocograph-fragment-formulas",
+      "status": "pointer",
+      "dataset_role": "fragment-library",
+      "dataset": "500 molecular formulas of 2 to 6 heavy atoms (my_fragments.txt)",
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The list is part of the model's code. It holds formulas, not molecules; one is added to the input at random.",
+      "dataset_url": "https://github.com/manurubo/CoCoGraph/blob/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/Data/my_fragments.txt",
+      "data_license": "MIT",
+      "data_license_source": "https://github.com/manurubo/CoCoGraph/blob/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/LICENSE",
+      "data_license_basis": "repo-license",
+      "evidence": "code/cocograph_inpaint.py, _load_fragment_library; file identical to the authors' (December record)",
+      "confidence": "high",
+      "training_subset": "none",
+      "data_match": "none"
+    },
+    {
+      "name": "valence-charge-tables",
+      "status": "pointer",
+      "dataset_role": "reference-set",
+      "dataset": "Tables of atom valences, charges and radicals counted in the training set",
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The tables are part of the model's code; the generator draws from them.",
+      "dataset_url": "https://github.com/manurubo/CoCoGraph/tree/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/Data",
+      "data_license": "MIT",
+      "data_license_source": "https://github.com/manurubo/CoCoGraph/blob/e84f168ddef9ae58cd1a5aa0be24f81cb7eb9fb9/LICENSE",
+      "data_license_basis": "repo-license",
+      "evidence": "Files identical to the authors' (December record)",
+      "confidence": "high",
+      "training_subset": "none",
+      "data_match": "none"
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "store training set + pointers",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "same file as eos55vx; approved in batch review"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "licence",
+      "decision": "MIT, repo-license",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with provenance table)",
+    "collected": "December 2026",
+    "converted": "2026-12-24"
+  }
+}
